@@ -32,6 +32,13 @@ export function appUrl(): string {
   return url.replace(/\/$/, '');
 }
 
+/** Same origin as {@link appUrl}, with path `/dashboard` (handles `/login` entry URLs). */
+export function appDashboardUrl(): string {
+  const u = new URL(appUrl());
+  u.pathname = '/dashboard';
+  return u.href;
+}
+
 export function activeE2eEnvironmentName(): string {
   if (process.env.APP_URL?.trim()) return 'url-override';
   return (process.env.E2E_ENV ?? DEFAULT_E2E_ENV).trim();

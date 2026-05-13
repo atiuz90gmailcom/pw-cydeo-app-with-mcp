@@ -5,6 +5,7 @@ import {
   IWorldOptions,
   setDefaultTimeout,
   setWorldConstructor,
+  Status,
   World,
 } from '@cucumber/cucumber';
 import { Browser, BrowserContext, chromium, Page } from 'playwright';
@@ -44,7 +45,18 @@ Before(async function (this: PlaywrightWorld) {
   this.page = await this.context.newPage();
 });
 
-After(async function (this: PlaywrightWorld) {
+After(async function (this: PlaywrightWorld, scenario) {
+  if (scenario.result?.status === Status.FAILED && this.page) {
+    try {
+      const screenshot = await this.page.screenshot({
+        type: 'png',
+        fullPage: true,
+      });
+      await this.attach(screenshot, 'image/png');
+    } catch {
+      // page may be closed or unavailable
+    }
+  }
   await this.page?.close().catch(() => {});
   await this.context?.close().catch(() => {});
   await this.browser?.close().catch(() => {});
