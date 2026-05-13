@@ -1,0 +1,35 @@
+{
+  "name": "pw-cydeo-app-with-mcp",
+  "version": "1.0.0",
+  "description": "Cydeo App with Playwright and MCP",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "playwright:install": "cross-env PLAYWRIGHT_BROWSERS_PATH=0 playwright install chromium",
+    "test:e2e": "cross-env PLAYWRIGHT_BROWSERS_PATH=0 cucumber-js",
+    "test:e2e:test": "cross-env PLAYWRIGHT_BROWSERS_PATH=0 E2E_ENV=qa cucumber-js",
+    "test:e2e:test:smoke": "cross-env PLAYWRIGHT_BROWSERS_PATH=0 E2E_ENV=qa cucumber-js --tags @smoke",
+    "test:e2e:test:tag": "cross-env PLAYWRIGHT_BROWSERS_PATH=0 E2E_ENV=qa cucumber-js --tags @dashboard",
+    "test:e2e:smoke": "cross-env PLAYWRIGHT_BROWSERS_PATH=0 cucumber-js --tags @smoke",
+    "test:e2e:report": "cross-env PLAYWRIGHT_BROWSERS_PATH=0 cucumber-js --format html:cucumber-report.html",
+    "allure:generate": "allure generate allure-results --clean -o allure-report",
+    "allure:open": "allure open allure-report",
+    "test:e2e:allure": "cross-env PLAYWRIGHT_BROWSERS_PATH=0 cucumber-js && npm run allure:generate"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@cucumber/cucumber": "^12.8.2",
+    "@playwright/test": "^1.59.1",
+    "@types/node": "^25.6.0",
+    "allure-commandline": "^2.38.1",
+    "allure-cucumberjs": "^3.7.2",
+    "allure-js-commons": "^3.7.2",
+    "cross-env": "^10.1.0",
+    "dotenv": "^17.4.2",
+    "playwright": "^1.59.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3"
+  }
+}

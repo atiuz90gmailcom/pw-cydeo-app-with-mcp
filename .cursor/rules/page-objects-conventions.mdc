@@ -1,0 +1,12 @@
+---
+description: Playwright page objects — roles, env-based URLs, thin surface
+globs: src/pages/**/*.ts
+alwaysApply: false
+---
+
+# Page objects
+
+- One cohesive screen or app shell per class; **intent-named** methods (`gotoEntry`, `submitLogin`).
+- **Locators**: `getByRole` / label / placeholder; no brittle CSS unless required by the product.
+- **URLs and secrets**: `process.env` with safe defaults documented in `.env.example`.
+- Run **`npm run build`** after substantive edits.

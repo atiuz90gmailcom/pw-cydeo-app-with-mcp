@@ -1,0 +1,12 @@
+---
+description: Cucumber step definitions — TypeScript and locator conventions
+globs: src/step_definitions/**/*.ts
+alwaysApply: false
+---
+
+# Step definitions & pages
+
+- Type steps with **`PlaywrightWorld`** from `src/support/world.ts`.
+- Put **navigation and selectors** in `src/pages/`; keep step bodies short (same locator rules in page classes).
+- Prefer **`getByRole`**, **`getByLabel`**, **`getByPlaceholder`**; avoid brittle CSS.
+- After edits, run **`npm run build`** and **`npm run test:e2e`** (or tagged subset).

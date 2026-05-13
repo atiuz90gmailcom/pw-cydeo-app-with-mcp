@@ -1,0 +1,14 @@
+---
+description: When editing Gherkin features, drive automation via agents + Cucumber TS
+globs: src/features/**/*.feature
+alwaysApply: false
+---
+
+# Gherkin feature workflow
+
+When the user creates or edits files under `src/features/`:
+
+1. Follow **`.cursor/AGENTS.md`** (roles, MCP + CLI loop).
+2. Use the **gherkin-bdd-automation** project skill (`.cursor/skills/gherkin-bdd-automation/SKILL.md`): implement steps in `src/step_definitions/`, pages in `src/pages/`, role-based locators.
+3. Use **Playwright MCP** for live discovery or debugging; **CI truth** is `npm run test:e2e`.
+4. Keep `.vscode/settings.json` `cucumber.features` / `cucumber.glue` aligned with `src/` paths so steps resolve in the editor.
